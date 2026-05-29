@@ -4,6 +4,45 @@ Real-time AWS Infrastructure Graph and Cloud Security Posture Management Platfor
 
 Atlas discovers AWS infrastructure resources, maps relationships between cloud assets, identifies security risks, and visualizes cloud environments through an interactive infrastructure graph.
 
+## Dashboard Preview
+
+![Atlas Dashboard](docs/atlas-dashboard.jpeg)
+
+---
+
+## Quick Start
+
+Clone the repository:
+
+```bash
+git clone https://github.com/thelovearinze/atlas.git
+cd atlas
+```
+
+Run infrastructure discovery:
+
+```bash
+python3 backend/main.py
+```
+
+Run risk analysis:
+
+```bash
+python3 backend/risk_engine.py
+```
+
+Start the frontend dashboard:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open:
+
+```text
+http://localhost:8000/frontend/index.html
+```
+
 ---
 
 ## Features
@@ -60,62 +99,3 @@ Atlas provides:
 * Total EC2 count
 * Total security group count
 * Total security risk count
-
----
-
-## Architecture
-
-AWS Environment
-
-↓
-
-Python Discovery Engine
-
-↓
-
-Infrastructure Graph Builder
-
-↓
-
-Risk Analysis Engine
-
-↓
-
-JSON Graph Export
-
-↓
-
-Interactive Frontend Dashboard
-
----
-
-## Tech Stack
-
-### Backend
-
-* Python
-* Boto3
-
-### Infrastructure
-
-* AWS
-* Terraform
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-* Vis Network
-
----
-
-## Future Improvements
-
-* IAM visualization
-* Security Hub integration
-* CloudTrail analysis
-* Attack path simulation
-* Terraform drift detection
-* Multi-account AWS support
-* Remediation recommendations
