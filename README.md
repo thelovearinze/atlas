@@ -1,51 +1,121 @@
 # Atlas
 
-Atlas is an infrastructure intelligence platform that models AWS network topology as a graph to analyze connectivity, predict blast radius, and simulate infrastructure failures before deployment.
+Real-time AWS Infrastructure Graph and Cloud Security Posture Management Platform.
 
-## MVP Scope
+Atlas discovers AWS infrastructure resources, maps relationships between cloud assets, identifies security risks, and visualizes cloud environments through an interactive infrastructure graph.
 
-Atlas v0.1 supports:
+---
 
-- VPCs
-- Subnets
-- Route Tables
-- Internet Gateways
-- NAT Gateways
-- Security Groups
-- Transit Gateway
-- Transit Gateway Attachments
+## Features
 
-## Core Features
+### Infrastructure Discovery
 
-- Infrastructure graph modeling
-- Dependency mapping
-- Reachability analysis
-- Blast radius simulation
-- Failure impact analysis
+Atlas automatically discovers:
 
-## Example Questions Atlas Should Answer
+* VPCs
+* Subnets
+* Route Tables
+* Internet Gateways
+* Security Groups
+* EC2 Instances
 
-- What breaks if this NAT Gateway fails?
-- Which VPCs lose connectivity if a TGW attachment is removed?
-- Which workloads bypass inspection?
-- Which routes create unintended internet exposure?
-- Which resources are critical dependency points?
+---
 
-## Architecture Direction
+### Infrastructure Relationship Mapping
 
-Atlas will:
+Atlas builds infrastructure relationships including:
 
-1. Collect AWS infrastructure metadata
-2. Build a graph representation of relationships
-3. Analyze dependencies and connectivity
-4. Simulate infrastructure failures
-5. Visualize topology and impact paths
+* VPC → Subnet
+* VPC → Route Table
+* VPC → Security Group
+* VPC → Internet Gateway
+* Subnet → EC2 Instance
 
-## Initial Tech Stack
+---
 
-- Python
-- Neo4j
-- Boto3
-- FastAPI
-- React
-- Cytoscape.js
+### Security Risk Detection
+
+Atlas identifies cloud security risks such as:
+
+* Security Groups open to the internet
+* Public inbound access exposure
+* High-risk cloud resources
+
+Risky resources are automatically highlighted inside the infrastructure graph.
+
+---
+
+### Terraform Awareness
+
+Atlas parses Terraform configurations and extracts infrastructure resources for visibility and future drift detection capabilities.
+
+---
+
+### Dashboard Metrics
+
+Atlas provides:
+
+* Total VPC count
+* Total subnet count
+* Total EC2 count
+* Total security group count
+* Total security risk count
+
+---
+
+## Architecture
+
+AWS Environment
+
+↓
+
+Python Discovery Engine
+
+↓
+
+Infrastructure Graph Builder
+
+↓
+
+Risk Analysis Engine
+
+↓
+
+JSON Graph Export
+
+↓
+
+Interactive Frontend Dashboard
+
+---
+
+## Tech Stack
+
+### Backend
+
+* Python
+* Boto3
+
+### Infrastructure
+
+* AWS
+* Terraform
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+* Vis Network
+
+---
+
+## Future Improvements
+
+* IAM visualization
+* Security Hub integration
+* CloudTrail analysis
+* Attack path simulation
+* Terraform drift detection
+* Multi-account AWS support
+* Remediation recommendations

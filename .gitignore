@@ -1,4 +1,26 @@
+# Python
+
 __pycache__/
 *.pyc
+
+# Terraform
+
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+
+# Local environment
+
 .env
+.venv
 venv/
+
+# Generated data
+
+backend/data.json
+backend/terraform_resources.json
+
+# macOS
+
+.DS_Store
